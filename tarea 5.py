@@ -1,3 +1,4 @@
+import builtins
 import unicodedata
 
 # Diccionario de registros Modbus (Tarea 3 - TUF-2000M)
