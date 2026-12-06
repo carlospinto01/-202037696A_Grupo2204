@@ -1,0 +1,39 @@
+# ==========================================
+# SCRIPT DE CONSULTA SEGURA - SENSOR BME680
+# Escenario 1 - Protocolo I2C
+# ==========================================
+
+# Diccionario anidado limpio y corregido con los registros del hardware
+mapa_bme680 = {
+    "0x60": {"status": True, "calib_val": 12, "limit": 100},
+    "0x61": {"status": True, "calib_val": 55, "limit": 200},
+    "0x62": {"status": False, "calib_val": 88, "limit": 90}
+}
+
+print("=========================================")
+print("  SISTEMA DE MONITOREO I2C - SENSOR BME680")
+print("=========================================")
+
+intentos = 0
+max_intentos = 3  # Limita las iteraciones para evitar desbordamientos
+
+while intentos < max_intentos:
+    intentos += 1
+    print(f"\n[Intento {intentos} de {max_intentos}]")
+    direccion = input(
+        "Ingrese la dirección hexadecimal (ej: 0x60, 0x61, 0x62): "
+    ).strip()
+
+    if direccion in mapa_bme680:
+        registro = mapa_bme680[direccion]
+        print(f"\n[CONSULTA EXITOSA] Especificaciones del registro "
+              f"{direccion}:")
+        print(f"  > Estado (status)   : {registro['status']}")
+        print(f"  > Calibración (val) : {registro['calib_val']}")
+        print(f"  > Límite operativo  : {registro['limit']}")
+        break
+
+    print(f"\n[CONSULTA ERRÓNEA CONTROLADA] La dirección '{direccion}' "
+          "no está registrada en el mapa I2C.")
+else:
+    print("\n[SISTEMA] Se agotaron los intentos permitidos.")
