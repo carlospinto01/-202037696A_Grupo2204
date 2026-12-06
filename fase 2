@@ -1,0 +1,25 @@
+# ==========================================
+# ESCENARIO 1: Control de temperatura en autoclave de alimentos
+# Sensor MAX31855
+# ==========================================
+
+MAX_CICLOS = 30  # Límite de muestreos para evitar bucles infinitos
+
+temperatura = 100  # Temperatura inicial simulada en °C
+sistema_activo = True
+ciclos = 0
+
+while sistema_activo and ciclos < MAX_CICLOS:
+    ciclos += 1
+    if temperatura > 130:
+        print("ALERTA CRÍTICA: Parada de emergencia")
+        sistema_activo = False
+    elif temperatura < 115:
+        print("Estado: Calentando autoclave")
+        temperatura += 2
+    elif temperatura <= 121:
+        print("Estado: Fase estable de esterilización")
+        temperatura += 1
+    else:
+        print("Estado: Enfriamiento activo")
+        temperatura -= 3
