@@ -1,0 +1,55 @@
+# ==========================================
+# ESCENARIO 5: Control de posicionamiento de servomotores
+# Comparación de rendimiento de CPU: versión ineficiente vs. optimizada
+# ==========================================
+
+import time
+
+ANGULOS_EJE_ROBOT = [45.5, 90.2, 12.3, 179.9] * 4000
+UMBRAL_ANGULO_CRITICO = 175.0  # Límite físico de seguridad del servomotor
+
+
+def procesar_coordenadas_servo():
+    """Convierte ángulos a enteros mediante texto (versión ineficiente)."""
+    angulos_enteros = []
+    for angulo in ANGULOS_EJE_ROBOT:
+        cadena_texto = str(angulo)
+        parte_entera = cadena_texto.split('.')[0]
+        valor_final = int(parte_entera)
+        angulos_enteros.append(valor_final)
+    return angulos_enteros
+
+
+def procesar_coordenadas_servo_optimizado() -> list[int]:
+    """Procesa ángulos con casting directo y valida el límite físico."""
+    angulos_enteros = []
+    alertas_contador = 0
+
+    for angulo in ANGULOS_EJE_ROBOT:
+        if angulo > UMBRAL_ANGULO_CRITICO:
+            alertas_contador += 1
+        angulos_enteros.append(int(angulo))
+
+    # Emite la alerta técnica sin saturar el bucle de la CPU
+    if alertas_contador > 0:
+        print(
+            f"[ALERTA TÉCNICA] Se detectaron {alertas_contador} ángulos "
+            "críticos próximos al límite físico del servomotor."
+        )
+
+    return angulos_enteros
+
+
+# Medición de tiempo (traza temporal de la CPU para el informe)
+inicio = time.perf_counter()
+resultado_ineficiente = procesar_coordenadas_servo()
+fin = time.perf_counter()
+tiempo_original_ms = (fin - inicio) * 1000
+print(f"Tiempo (versión ineficiente): {tiempo_original_ms:.4f} ms")
+
+inicio_opt = time.perf_counter()
+resultado_optimizado = procesar_coordenadas_servo_optimizado()
+fin_opt = time.perf_counter()
+tiempo_optimizado_ms = (fin_opt - inicio_opt) * 1000
+print(f"[RENDIMIENTO] Tiempo (versión optimizada): "
+      f"{tiempo_optimizado_ms:.4f} ms")
