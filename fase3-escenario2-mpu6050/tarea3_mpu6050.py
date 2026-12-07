@@ -2,7 +2,7 @@
 # Diccionario de consulta de registros del acelerometro
 # y gestion de energia.
 
-registro_mpu = {
+REGISTRO_MPU = {
     "0x3B": {
         "register_name": "ACCEL_XOUT_H",
         "bit_mask": 0xFF,
@@ -44,13 +44,13 @@ def buscar_registro(consulta):
     direccion = normalizar_consulta(consulta)
 
     # Busqueda directa por direccion
-    datos = registro_mpu.get(direccion)
+    datos = REGISTRO_MPU.get(direccion)
 
     if datos is not None:
         return direccion, datos
 
     # Busqueda por nombre del registro
-    for clave, informacion in registro_mpu.items():
+    for clave, informacion in REGISTRO_MPU.items():
         if informacion.get("register_name") == direccion:
             return clave, informacion
 
