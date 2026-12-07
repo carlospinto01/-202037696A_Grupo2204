@@ -5,9 +5,9 @@
 chequeo_baterias = True
 voltios = 24.0
 ciclo = 0
-max_ciclos = 10
+MAX_CICLOS = 10
 
-while chequeo_baterias and ciclo < max_ciclos:
+while chequeo_baterias and ciclo < MAX_CICLOS:
     ciclo += 1
 
     print(f"\nLectura {ciclo}: {voltios:.1f} V")
@@ -36,7 +36,7 @@ while chequeo_baterias and ciclo < max_ciclos:
         # Simulacion de reduccion del voltaje.
         voltios -= 1.5
 
-if ciclo == max_ciclos:
+if ciclo == MAX_CICLOS:
     print("\nFin de la simulacion: limite de ciclos alcanzado.")
 elif not chequeo_baterias:
     print("\nFin de la simulacion: proteccion activada.")
